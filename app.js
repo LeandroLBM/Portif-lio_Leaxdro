@@ -15,9 +15,9 @@ var HOST_APP = process.env.APP_HOST;
 
 var app = express();
 
-var indexRouter = require("./src/routes/index");
-var usuarioRouter = require("./src/routes/usuario");
-var metricasRouter = require("./src/routes/metricas");
+var indexRouter = require("./source/routes/index");
+var usuarioRouter = require("./source/routes/usuario");
+var metricasRouter = require("./source/routes/metricas");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));

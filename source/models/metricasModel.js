@@ -9,7 +9,7 @@ function buscarMetricasGerais() {
             avg(nota_informacoes) as media_informacoes,
             avg(nota_desing) as media_design,
             avg(nota_geral) as media_geral,
-            max(dtAvaliacao) as Data_hora
+            max(dtAvaliacao) as data_hora
         FROM avBase;
     `;
 

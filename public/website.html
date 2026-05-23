@@ -12,7 +12,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="./css/website_style.css">
-    <link rel="icon" href="./assets/icon/website_icon.png">
+    <link rel="icon" href="./icon/website_icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@100..900&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@
 
                 Sinta-se à vontade para avaliar. Além de ser super simples e rápido, ajuda muito a sabermos como foi o
                 andamento do projeto.
-                <img src="./assets/icon/Coração_Azul.png" id="coracao">
+                <img src="./icon/Coração_Azul.png" id="coracao">
                 <div class="botao">
                     <button onclick="avaliar()" id="botao">Avaliar Agora</button>
                 </div>
@@ -138,6 +138,15 @@
             </div>
         </div>
     </div>
+    <div class="background3">
+        <div class="tittle">DOCUMENTAÇÃO</div>
+    </div>
+    <div class="background4">
+        <div class="tittle">GRÁFICO BURNDOWN</div>
+        <div>
+            <canvas id="myChart"></canvas>
+        </div>
+    </div>
     <div class="finalPage">
         Website desenvolvido por
         <b>Leandro Mendes</b>
@@ -199,7 +208,7 @@
                 tematicaServer: nota_tematica,
                 informacoesServer: nota_informacoes,
                 desingServer: nota_desing,
-                geralServer: nota_geral
+                geralServer: nota_geral,
             }),
         })
             .then(function (resposta) {
@@ -245,12 +254,12 @@
                 console.log(error);
             });
     }
-function plotarInformacoes(resposta) {
+    function plotarInformacoes(resposta) {
 
-    totalAvaliacoes.innerHTML = resposta[0].avaliacoes;
+        totalAvaliacoes.innerHTML = resposta[0].avaliacoes;
 
-    dtAvaliacao.innerHTML = `${resposta[0].Data_hora}`
-}
+        dtAvaliacao.innerHTML = `${resposta[0].Data_hora}`
+    }
     function plotarGrafico(resposta) {
 
         const dados = {
@@ -319,4 +328,26 @@ function plotarInformacoes(resposta) {
     window.onload = () => {
         obterDadosGrafico();
     };
+</script>
+<script>
+  const ctx = document.getElementById('myChart');
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Ideal', 'Feito'],
+      datasets: [{
+        label: '# of Votes',
+        data: [12, 19, 3, 5, 2, 3],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
 </script>
