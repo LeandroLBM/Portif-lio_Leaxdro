@@ -3,6 +3,7 @@
     font-family: "Lexend Zetta", sans-serif;
     font-optical-sizing: auto;
 }
+
 body {
     background-color: black;
     color: white;
@@ -10,20 +11,31 @@ body {
     display: flex;
     flex-direction: column;
 }
-.image1,.image2,.image3,.image4,.image5 {
+
+.image1,
+.image2,
+.image3,
+.image4,
+.image5,
+.image6,
+.image7,
+.image8 {
     height: 1080px;
     width: 100%;
     background-size: cover;
     background-position: center;
     display: flex;
 }
+
 .image1 {
     background-image: url("../img/gif_setup.gif");
     flex-direction: column;
     align-items: center;
     font-weight: bold;
 }
-button, a {
+
+button,
+a {
     background: none;
     color: white;
     font-size: 25px;
@@ -32,6 +44,7 @@ button, a {
     cursor: pointer;
     text-decoration: none;
 }
+
 .topButtons {
     width: 100%;
     display: flex;
@@ -39,9 +52,11 @@ button, a {
     gap: 2%;
     margin-top: 1%;
 }
+
 .topButtons {
     font-size: 25px;
 }
+
 .center {
     display: flex;
     flex-direction: column;
@@ -50,14 +65,17 @@ button, a {
     margin-top: 17%;
     gap: 20px;
 }
+
 .titulo {
     font-size: 100px;
     padding: 10px 20px;
 }
+
 .conheca {
-    border:5px, solid white;
+    border: 5px, solid white;
     padding: 10px 20px;
 }
+
 .redes {
     margin-top: 3%;
     display: flex;
@@ -65,30 +83,36 @@ button, a {
     gap: 30%;
     margin-bottom: 40px;
 }
+
 .redes img {
     width: 75px;
     height: 75px;
     cursor: pointer;
 }
+
 .itens {
     display: flex;
     gap: 50px;
     margin-top: 100px;
 }
+
 #icon {
     width: 100px;
     height: 100px;
 }
+
 .descHome {
     display: flex;
     border: solid white;
     width: 500px;
     height: 150px;
 }
+
 .sobreMimIcon {
     width: 150px;
     height: 150px;
 }
+
 .sobre {
     display: flex;
     align-items: center;
@@ -97,61 +121,128 @@ button, a {
     width: 350px;
     height: 150px;
 }
+
 .image2 {
+    background-image: url("../img/fundo_estrelado.png");
+    justify-content: end;
+    align-items: center;
+    flex-direction: column;
+}
+
+.img2Titulo {
+    font-size: 70px;
+    font-weight: bold;
+    margin-bottom: 100px;
+}
+
+.redirecionametos {
+    width: 1900px;
+    height: 600px;
+    border: solid white;
+    margin-bottom: 100px;
+}
+
+.part1,
+.part2 {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.eu,
+.pc,
+.minecraft,
+.website,
+.configMine,
+.galProjetos,
+.projeto,
+.contato {
+    width: 475px;
+    height: 300px;
+    border: solid white;
+}
+
+.image3 {
     background-image: url("../img/fundo_setup.jpg");
     align-items: center;
     flex-direction: row;
     gap: 10%;
 }
+
 .foto {
-    border:5px, solid white;
+    border: 5px, solid white;
     width: 500px;
     height: 550px;
     margin-left: 5%;
 }
+
 .sobreMim {
-    border:5px, solid white;
+    border: 5px, solid white;
     margin-right: 5%;
     height: 550px;
     padding: 10px 30px;
     backdrop-filter: blur(50px);
 }
-.image3 {
-    background-image: url("../img/fundo_estrelado.png");
+
+.image4 {
+    background-image: url("../img/setup_background.jpg");
     align-items: center;
-    flex-direction: column;
+    justify-content: end;
 }
-.descSetup {
-    margin-bottom: 50px;
-    font-size: 100px;
+
+.image5 {
+    background-image: url("../img/pcgamer_background.jpg");
+    align-items: center;
+    justify-content: start;
+}
+
+.image6 {
+    background-image: url("../img/perifericos_background.jpg");
+    align-items: center;
+    justify-content: end;
+}
+
+#t {
+    font-size: 50px;
     font-weight: bold;
 }
-.desc {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-}
-.setup,.desktop,.acessorios {
-    border: solid white;
-    text-align: center;
-    height: 700px;
-    width: 750px;
-    font-size: 20px;
-    margin-left: 1%;
-    margin-right: 1%;
-    padding: 10px 10px;
-}
+
 .lista {
     text-align: left;
+    margin-top: 50px;
 }
-.image4 {
+
+.setup,
+.desktop,
+.acessorios {
+    border: solid white;
+    text-align: center;
+    height: 900px;
+    width: 1050px;
+    font-size: 30px;
+    padding: 10px 10px;
+    backdrop-filter: blur(100px);
+}
+
+.setup,
+.acessorios {
+    margin-right: 100px;
+}
+
+.desktop {
+    margin-left: 100px;
+}
+
+.image7 {
     background-image: url("../img/fundo_projetos.png");
     align-items: center;
     flex-direction: column;
 }
+
 .img4titulo {
     font-size: 100px;
 }
+
 .descricao {
     backdrop-filter: blur(50px);
     border: solid, white;
@@ -160,23 +251,20 @@ button, a {
     width: 1500px;
     padding: 10px 10px;
 }
-.image5 {
+
+.image8 {
     background-image: url("../img/gif_dev.gif");
     display: flex;
     align-items: center;
     flex-direction: column;
     justify-content: center;
 }
- .webButton {
+
+.webButton {
     color: white;
     font-size: 100px;
 }
-.mensagem {
-    margin-top: 150px;
-    border: solid white;
-    width: 1200px;
-    text-align: center;
-}
+
 .finalPage {
     height: 50px;
     width: 100%;
