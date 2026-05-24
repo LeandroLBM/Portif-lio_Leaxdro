@@ -55,8 +55,18 @@
             </div>
         </div>
     </div>
-
     <div class="background2">
+        <div class="title">
+            Este projeto está vinculado aos Objetivos de Desenvolvimento Sustentável (ODS) da ONU.
+        </div>
+        <div class="imagens">
+            <img id="onu" src="./icon/ODS_3.png">
+            <img id="onu" src="./icon/ODS_4.png">
+            <img id="onu" src="./icon/ODS_9.png">
+            <img id="onu" src="./icon/ODS_11.png">
+        </div>
+    </div>
+    <div class="background3">
         <div id="div_erros_login"></div>
         <div id="semAvaliacoes">
             <div class="mensagem">
@@ -92,8 +102,8 @@
                 <div id="agradecimento">
                     Agradeço pelo seu feedback.<br><br>
 
-                    Sua avaliação foi registrada com sucesso! Em alguns instantes, ela ficará visível para todos os
-                    usuários que entrarem em nosso website.
+                    Obrigado por avaliar meu projeto. Essas informações são muito úteis para futuras melhorias.
+                    <div id="div_mensagem"></div>
                     <div class="continuar">
                         Deseja continuar?
                         <button onclick="continuar()" id="botao">Continuar Avaliação</button>
@@ -139,11 +149,12 @@
 </html>
 <script>
     let etapa = 1
-
     let nota_tematica = 0
     let nota_informacoes = 0
     let nota_desing = 0
     let nota_geral = 0
+
+    let media = 0
     function avaliar() {
         semAvaliacoes.style.display = "none";
         notas.style.display = "flex";
@@ -177,6 +188,9 @@
             nota_geral = nota;
             avaliacoes.style.display = "none";
             agradecimento.style.display = "flex";
+
+            media = (nota_tematica + nota_informacoes + nota_desing + nota_geral) / etapa
+            div_mensagem.innerHTML = `<br>A média geral das suas avaliações foi de: ${media}`
         }
 
         etapa++;
