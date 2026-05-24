@@ -138,7 +138,6 @@ a {
 .redirecionametos {
     width: 1900px;
     height: 600px;
-    border: solid white;
     margin-bottom: 100px;
 }
 
@@ -157,11 +156,20 @@ a {
 .galProjetos,
 .projeto,
 .contato {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
     width: 475px;
     height: 300px;
     border: solid white;
 }
-
+#icons {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 25px;
+    margin-top: 25px;
+}
 .image3 {
     background-image: url("../img/fundo_setup.jpg");
     align-items: center;
@@ -247,7 +255,7 @@ a {
     backdrop-filter: blur(50px);
     border: solid, white;
     margin-top: 50px;
-    height: 500px;
+    height: 600px;
     width: 1500px;
     padding: 10px 10px;
 }

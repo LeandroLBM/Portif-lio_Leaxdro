@@ -121,12 +121,14 @@
       cardErro.style.display = "block";
       mensagem_erro.innerHTML =
         "Erro! A senha não está preenchido corretamente!";
-
+        
       return false;
     } else if (var_email != var_Cemail) {
       cardErro.style.display = "block";
       mensagem_erro.innerHTML =
         "Erro! O e-mail não está preenchido corretamente!";
+
+      return false;
     }
     else {
       setInterval(sumirMensagem, 5000);
