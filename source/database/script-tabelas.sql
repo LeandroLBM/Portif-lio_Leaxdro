@@ -19,7 +19,7 @@ fkUsuario int not null,
 constraint fk_Usuario foreign key (fkUsuario) references usuario(idUsuario),
 nota_tematica int,
 nota_informacoes int,
-nota_desing int,
+nota_design int,
 nota_geral int,
 dtAvaliacao datetime default current_timestamp
 );
@@ -27,7 +27,7 @@ insert into cadastro (nome, sobrenome, email, senha) values
 ('leandro','mendes','leandro.mendes@sptech.school','Urubu@100');
 insert into usuario (nickname,fkCadastro) values
 ('leaxdro',1);
-insert into avbase (fkUsuario, nota_tematica, nota_informacoes, nota_desing, nota_geral, dtAvaliacao) values
+insert into avbase (fkUsuario, nota_tematica, nota_informacoes, nota_design, nota_geral, dtAvaliacao) values
 (1,5, 3, 4, 3, default);
 select * from cadastro;
 select * from usuario;

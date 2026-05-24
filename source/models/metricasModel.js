@@ -7,7 +7,7 @@ function buscarMetricasGerais() {
             count(idAv) as avaliacoes,
             avg(nota_tematica) as media_tematica,
             avg(nota_informacoes) as media_informacoes,
-            avg(nota_desing) as media_design,
+            avg(nota_design) as media_design,
             avg(nota_geral) as media_geral,
             max(dtAvaliacao) as data_hora
         FROM avBase;
@@ -22,7 +22,7 @@ function cadastrar(tematica, informacoes, desing, geral) {
     // Insira exatamente a query do banco aqui, lembrando da nomenclatura exata nos valores
     //  e na ordem de inserção dos dados.
     var instrucaoSql = `
-        INSERT INTO avbase (nota_tematica, nota_informacoes, nota_desing, nota_geral) VALUES ('${tematica}', '${informacoes}', '${desing}', '${geral}');
+        INSERT INTO avbase (nota_tematica, nota_informacoes, nota_design, nota_geral) VALUES ('${tematica}', '${informacoes}', '${desing}', '${geral}');
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
