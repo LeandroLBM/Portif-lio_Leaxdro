@@ -74,23 +74,15 @@
         <div id="notas">
             <div class="avbase">
                 <div id="introducao">
-                    <b>Legal! Você deu o primeiro passo para avaliar o projeto.</b>
-                    A avaliação é muito simples. No total, existem 4 etapas possíveis<br><br>
+                    <b>Legal! Você deu o primeiro passo para avaliar o projeto.</b><br>
+                    A avaliação é muito simples.<br><br><br>
 
                     <b>Avaliação Geral</b><br>
-                    Uma visão geral e simplificada do projeto. Esta etapa é obrigatória para que sua avaliação conste em
-                    nosso Website.<br><br>
+                    Uma visão geral e simplificada do projeto, com apenas 4 perguntas simples. Esta etapa é obrigatória
+                    para que sua avaliação conste em nosso site. As respostas são dadas em uma escala de 1 a 5, sendo 1
+                    a nota mais baixa e 5 a mais alta.
+                    <br><br>
 
-                    <b>Avaliação do Website</b><br>
-                    O foco aqui é a parte técnica e a experiência de utilização do usuário.<br><br>
-
-                    <b>Avaliação da Documentação</b><br>
-                    Este projeto exigiu uma documentação extensa. Por isso, disponibilizamos este tópico para uma
-                    avaliação técnica da qualidade desse material.<br><br>
-
-                    <b>Avaliação de Recomendação</b><br>
-                    Por fim, um tópico para você dizer, com toda a sinceridade, se recomendaria este projeto para outras
-                    pessoas.
                     <div class="comeco">
                         Vamos Lá?
                         <button onclick="comeco()" id="botao">Começar Avaliação</button>
@@ -136,15 +128,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-    <div class="background3">
-        <div class="tittle">DOCUMENTAÇÃO</div>
-    </div>
-    <div class="background4">
-        <div class="tittle">GRÁFICO BURNDOWN</div>
-        <div>
-            <canvas id="myChart"></canvas>
         </div>
     </div>
     <div class="finalPage">
@@ -258,7 +241,8 @@
 
         totalAvaliacoes.innerHTML = resposta[0].avaliacoes;
 
-        dtAvaliacao.innerHTML = `${resposta[0].Data_hora}`
+        const data = new Date(resposta[0].data_hora);
+        dtAvaliacao.innerHTML = data.toLocaleString("pt-BR");
     }
     function plotarGrafico(resposta) {
 
@@ -328,26 +312,4 @@
     window.onload = () => {
         obterDadosGrafico();
     };
-</script>
-<script>
-  const ctx = document.getElementById('myChart');
-
-  new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: ['Ideal', 'Feito'],
-      datasets: [{
-        label: '# of Votes',
-        data: [12, 19, 3, 5, 2, 3],
-        borderWidth: 1
-      }]
-    },
-    options: {
-      scales: {
-        y: {
-          beginAtZero: true
-        }
-      }
-    }
-  });
 </script>
