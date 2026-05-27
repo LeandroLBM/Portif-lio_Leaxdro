@@ -16,19 +16,30 @@ function buscarMetricasGerais() {
     return database.executar(instrucaoSql);
 };
 
-function cadastrar(tematica, informacoes, desing, geral) {
-    console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function cadastrar():", tematica, informacoes, desing, geral);
+function cadastrar(idUsuario, tematica, informacoes, desing, geral) {
 
-    // Insira exatamente a query do banco aqui, lembrando da nomenclatura exata nos valores
-    //  e na ordem de inserção dos dados.
+    console.log("Cadastrar avaliação:", idUsuario, tematica, informacoes, desing, geral );
+
     var instrucaoSql = `
-        INSERT INTO avBase (nota_tematica, nota_informacoes, nota_design, nota_geral) VALUES ('${tematica}', '${informacoes}', '${desing}', '${geral}');
+        INSERT INTO avBase (nota_tematica, nota_informacoes, nota_design, nota_geral, fkUsuario) VALUES ('${tematica}', '${informacoes}', '${desing}', '${geral}', '${idUsuario}' );
     `;
+
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    console.log(instrucaoSql);
     return database.executar(instrucaoSql);
 }
 
+function verificarAvaliacao(idUsuario) {
+
+    var instrucaoSql = `
+        SELECT * FROM avBase
+        WHERE fkUsuario = ${idUsuario};
+    `;
+
+    return database.executar(instrucaoSql);
+}
 module.exports = {
     buscarMetricasGerais,
-    cadastrar
+    cadastrar,
+    verificarAvaliacao,
 };

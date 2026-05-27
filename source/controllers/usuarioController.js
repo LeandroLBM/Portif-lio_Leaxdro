@@ -26,9 +26,9 @@ function autenticar(req, res) {
 
                     res.json({
                         idCadastro: resultadoAutenticar[0].idCadastro,
+                        idUsuario: resultadoAutenticar[0].idUsuario,
                         nome: resultadoAutenticar[0].nome,
-                        sobrenome: resultadoAutenticar[0].sobrenome,
-                        usuarioId: resultadoAutenticar[0].usuarioId
+                        sobrenome: resultadoAutenticar[0].sobrenome
                     });
 
                 } else if (resultadoAutenticar.length == 0) {

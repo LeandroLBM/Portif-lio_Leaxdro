@@ -11,3 +11,7 @@ router.post("/cadastrar", function (req, res) {
     metricasController.cadastrar(req, res);
 })
 module.exports = router;
+
+router.get("/verificar/:idUsuario", function (req, res) {
+    metricasController.verificarAvaliacao(req, res);
+});

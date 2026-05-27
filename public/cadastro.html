@@ -95,6 +95,7 @@
 
 <script>
   function botao() {
+
     let var_nome = ipt_nome.value;
     let var_sobrenome = ipt_sobrenome.value;
     let var_email = ipt_email.value;
@@ -104,36 +105,31 @@
     let var_nickname = ipt_nickname.value;
 
     if (
-      var_nome == `` ||
-      var_sobrenome == `` ||
-      var_email == `` ||
-      var_Cemail == `` ||
-      var_senha == `` ||
-      var_Csenha == `` ||
-      var_nickname == ``
+      var_nome == "" ||
+      var_sobrenome == "" ||
+      var_email == "" ||
+      var_Cemail == "" ||
+      var_senha == "" ||
+      var_Csenha == "" ||
+      var_nickname == ""
     ) {
       cardErro.style.display = "block";
-      mensagem_erro.innerHTML =
-        "Erro! Algum campo não está preenchido corretamente!";
-
-      return false;
-    } else if (var_Csenha != var_senha) {
-      cardErro.style.display = "block";
-      mensagem_erro.innerHTML =
-        "Erro! A senha não está preenchido corretamente!";
-        
-      return false;
-    } else if (var_email != var_Cemail) {
-      cardErro.style.display = "block";
-      mensagem_erro.innerHTML =
-        "Erro! O e-mail não está preenchido corretamente!";
-
+      mensagem_erro.innerHTML = "Erro! Preencha todos os campos!";
       return false;
     }
-    else {
-      setInterval(sumirMensagem, 5000);
+
+    if (var_email != var_Cemail) {
+      cardErro.style.display = "block";
+      mensagem_erro.innerHTML = "Erro! Os e-mails não coincidem!";
+      return false;
     }
-    // Enviando o valor da nova input
+
+    if (var_senha != var_Csenha) {
+      cardErro.style.display = "block";
+      mensagem_erro.innerHTML = "Erro! As senhas não coincidem!";
+      return false;
+    }
+
     fetch("/usuario/cadastrar", {
       method: "POST",
       headers: {
@@ -148,31 +144,29 @@
       }),
     })
       .then(function (resposta) {
-        console.log("resposta: ", resposta);
 
         if (resposta.ok) {
-          cardErro.style.display = "block";
 
+          cardErro.style.display = "block";
           mensagem_erro.innerHTML =
-            "Cadastro realizado com sucesso! Redirecionando para tela de Login...";
+            "Cadastro realizado com sucesso! Redirecionando...";
 
           setTimeout(() => {
             window.location = "login.html";
-          }, "2000");
+          }, 2000);
 
-          limparFormulario();
-          finalizarAguardar();
         } else {
-          throw "Houve um erro ao tentar realizar o cadastro!";
+          throw "Erro ao cadastrar usuário!";
         }
+
       })
-      .catch(function (resposta) {
-        console.log(`#ERRO: ${resposta}`);
-        finalizarAguardar();
+      .catch(function (erro) {
+        console.log(`#ERRO: ${erro}`);
       });
 
     return false;
   }
+
   function sumirMensagem() {
     cardErro.style.display = "none";
   }

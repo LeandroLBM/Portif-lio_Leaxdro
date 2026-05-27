@@ -68,6 +68,17 @@
     </div>
     <div class="background3">
         <div id="div_erros_login"></div>
+        <div id="semLogin">
+            <div class="mensagem">
+                Você ainda não está logado.
+                <a href="./cadastro.html">
+                    <button onclick="irParaCadastro()">Criar conta</button>
+                </a>
+                <a href="./login.html">
+                    <button onclick="irParaLogin()">Fazer login</button>
+                </a>
+            </div>
+        </div>
         <div id="semAvaliacoes">
             <div class="mensagem">
                 Ei, parece que você ainda não avaliou o projeto!<br><br>
@@ -139,6 +150,11 @@
                 </div>
             </div>
         </div>
+        <div id="agradecimentos">
+            <div class="mensagem">
+                Obrigado por avaliar o projeto ❤️
+            </div>
+        </div>
     </div>
     <div class="finalPage">
         Website desenvolvido por
@@ -196,12 +212,16 @@
         etapa++;
     }
     function continuar() {
+
+        const idUsuario = sessionStorage.getItem("ID_USUARIO");
+
         fetch("/metricas/cadastrar", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
             },
             body: JSON.stringify({
+                idUsuarioServer: idUsuario,
                 tematicaServer: nota_tematica,
                 informacoesServer: nota_informacoes,
                 desingServer: nota_desing,
@@ -209,6 +229,7 @@
             }),
         })
             .then(function (resposta) {
+
                 console.log("resposta: ", resposta);
 
                 if (resposta.ok) {
@@ -216,23 +237,57 @@
                     cardErro.style.display = "block";
 
                     mensagem_erro.innerHTML =
-                        "Notas enviadas com sucesso! Em breve estarão disponíveis na nossa dashboard.";
+                        "Notas enviadas com sucesso!";
 
                     setTimeout(() => {
                         window.location = "website.html";
                     }, 2000);
 
                 } else {
+
                     throw "Houve um erro ao tentar enviar as notas!";
                 }
+
             })
-            .catch(function (resposta) {
-                console.log(`#ERRO: ${resposta}`);
-                finalizarAguardar();
+            .catch(function (erro) {
+
+                console.log(`#ERRO: ${erro}`);
+
             });
 
         return false;
     }
+function verificarEstado() {
+
+    const idUsuario = sessionStorage.getItem("ID_USUARIO");
+
+    semLogin.style.display = "none";
+    notas.style.display = "none";
+    agradecimentos.style.display = "none";
+    semAvaliacoes.style.display = "none";
+
+    if (!idUsuario) {
+        semLogin.style.display = "flex";
+        return;
+    }
+
+    fetch(`/metricas/verificar/${idUsuario}`)
+        .then(res => res.json())
+        .then(dados => {
+
+            if (dados.avaliou) {
+                agradecimentos.style.display = "flex";
+            } else {
+                semAvaliacoes.style.display = "flex";
+            }
+
+        })
+        .catch(err => console.log(err));
+}
+    window.addEventListener("load", () => {
+        obterDadosGrafico();
+        verificarEstado();
+    });
 </script>
 <script>
     function obterDadosGrafico() {
