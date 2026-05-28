@@ -50,12 +50,16 @@ input {
 
 button {
     background: none;
-    border: none;
-    font-size: 15px;
+    border: solid white;
+    font-size: 20px;
     color: white;
     font-weight: bold;
+    cursor: pointer;
 }
-
+button:hover {
+    background-color: white;
+    color: black;
+}
 .backgroundTop {
     background-color: rgb(38, 36, 35);
     width: 100%;
@@ -123,14 +127,6 @@ button {
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-.botao {
-    display: flex;
-    justify-content: center;
-    width: 150px;
-    height: 50px;
-    border: solid white;
 }
 
 .finalPage {
