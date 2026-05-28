@@ -70,12 +70,12 @@
         <div id="div_erros_login"></div>
         <div id="semLogin">
             <div class="mensagem">
-                Você ainda não está logado.
-                <a href="./cadastro.html">
-                    <button onclick="irParaCadastro()">Criar conta</button>
+                Você ainda não está cadastrado
+                <a href="./cadastro.html" id="loginCadastro">
+                    <button onclick="irParaCadastro()" id="botao">Criar conta</button>
                 </a>
-                <a href="./login.html">
-                    <button onclick="irParaLogin()">Fazer login</button>
+                <a href="./login.html" id="loginCadastro">
+                    <button onclick="irParaLogin()" id="botao">Fazer login</button>
                 </a>
             </div>
         </div>
@@ -229,30 +229,21 @@
             }),
         })
             .then(function (resposta) {
-
                 console.log("resposta: ", resposta);
-
                 if (resposta.ok) {
-
                     cardErro.style.display = "block";
-
                     mensagem_erro.innerHTML =
                         "Notas enviadas com sucesso!";
-
                     setTimeout(() => {
                         window.location = "website.html";
                     }, 2000);
-
                 } else {
-
                     throw "Houve um erro ao tentar enviar as notas!";
                 }
-
             })
             .catch(function (erro) {
 
                 console.log(`#ERRO: ${erro}`);
-
             });
 
         return false;
@@ -274,13 +265,12 @@ function verificarEstado() {
     fetch(`/metricas/verificar/${idUsuario}`)
         .then(res => res.json())
         .then(dados => {
-
             if (dados.avaliou) {
-                agradecimentos.style.display = "flex";
+                agradecimentos.style.display = "flex";  
             } else {
                 semAvaliacoes.style.display = "flex";
+                
             }
-
         })
         .catch(err => console.log(err));
 }
@@ -291,25 +281,19 @@ function verificarEstado() {
 </script>
 <script>
     function obterDadosGrafico() {
-
         fetch(`/metricas/gerais`, { cache: 'no-store' })
             .then(response => response.json())
             .then(resposta => {
-
                 resposta.reverse();
                 plotarGrafico(resposta);
                 plotarInformacoes(resposta);
-
-
             })
             .catch(error => {
                 console.log(error);
             });
     }
     function plotarInformacoes(resposta) {
-
         totalAvaliacoes.innerHTML = resposta[0].avaliacoes;
-
         const data = new Date(resposta[0].data_hora);
         dtAvaliacao.innerHTML = data.toLocaleString("pt-BR");
     }

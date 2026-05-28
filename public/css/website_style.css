@@ -160,6 +160,18 @@ font-size: 40px;
     align-items: center;
     justify-content: center;
 }
+.mensagem, #agradecimentos {
+    border: solid white;
+    width: 700px;
+    height: 500px;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#loginCadastro {
+    margin-top: 50px;
+}
 #semLogin {
     display: none;
 }
@@ -170,12 +182,6 @@ font-size: 40px;
     text-align: center;
 }
 
-.mensagem {
-    border: solid white;
-    width: 700px;
-    height: 500px;
-}
-
 #coracao {
     width: 150px;
     height: 150px;
@@ -183,14 +189,6 @@ font-size: 40px;
 }
 
 #notas {
-    display: none;
-    border: solid white;
-    justify-content: center;
-    width: 1500px;
-    height: 800px;
-}
-
-#agradecimentos {
     display: none;
     border: solid white;
     justify-content: center;
